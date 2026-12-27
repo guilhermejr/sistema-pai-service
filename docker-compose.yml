@@ -1,0 +1,20 @@
+services:
+  pai-service:
+    image: guilhermejr/sistema-pai-service
+    container_name: pai-service
+    restart: always
+    env_file: /home/guilhermejr/secrets/pai-service.env
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 768m
+    environment:
+      - JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=50 -XX:+ExitOnOutOfMemoryError
+    ports:
+      - "127.0.0.1:9016:9016"
+
+networks:
+  default:
+    external: true
+    name: rede
